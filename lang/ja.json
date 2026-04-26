@@ -1,0 +1,11 @@
+{
+    "Login": "ログイン",
+    "Logout": "ログアウト",
+    "Register": "会員登録",
+    "Email Address": "メールアドレス",
+    "Password": "パスワード",
+    "Confirm Password": "パスワード（確認用）",
+    "Remember Me": "ログイン状態を保持する",
+    "Forgot Your Password?": "パスワードをお忘れの方",
+    "Reset Password": "パスワード再設定"
+}
