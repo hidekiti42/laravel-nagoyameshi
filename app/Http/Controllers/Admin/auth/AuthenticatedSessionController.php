@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Auth; // namespaceのAuthは大文字が一般的です
+namespace App\Http\Controllers\Admin\Auth;
 
 use App\Http\Controllers\Controller;
-// LoginRequestは一般ユーザー用のため、通常のRequestを使用します
 use Illuminate\Http\Request;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
@@ -32,14 +31,13 @@ class AuthenticatedSessionController extends Controller
         ]);
 
         // 2. 'admin'ガードを指定してログインを試行する
-        // これにより、usersテーブルではなくadminsテーブルを参照するようになります
         if (Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {
 
             // ログイン成功：セッションを再生成（セキュリティ対策）
             $request->session()->regenerate();
 
-            // 管理者トップページへリダイレクト
-            return redirect()->intended(RouteServiceProvider::ADMIN_HOME);
+            // 🟢 管理者用のホーム（ADMIN_HOME）へリダイレクトするように修正
+            return redirect()->intended(RouteServiceProvider::ADMIN_HOME)->with('flash_message', 'ログインしました。');
         }
 
         // 3. ログイン失敗：エラーメッセージを返して元の画面に戻る
@@ -60,6 +58,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        // テストコードの指示に合わせてリダイレクト先を調整（'/' または '/admin/login'）
+        return redirect('/')->with('flash_message', 'ログアウトしました。');
     }
 }
