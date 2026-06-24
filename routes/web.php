@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\TermController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RestaurantController;
 
 /*
 |--------------------------------------------------------------------------
@@ -11,9 +14,15 @@ use App\Http\Controllers\Admin\TermController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', function () {
-    return view('welcome');
-}); // ※ 既存のコード
+// 🟢 【修正】guest:admin のグループを完全に削除し、誰でもアクセスできるように外に出しました
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::resource('restaurants', RestaurantController::class)->only('index', 'show')->middleware('guest:admin');
+
+// 【修正】一般ユーザーがログイン（auth）かつメール認証済み（verified）の時にアクセスできるルート
+Route::group(['middleware' => ['auth', 'verified']], function () {
+    Route::resource('user', UserController::class)->only(['index', 'edit', 'update']);
+});
 
 // 一般ユーザー用の認証ルート（Breeze標準など）
 require __DIR__.'/auth.php';
@@ -24,7 +33,7 @@ require __DIR__.'/auth.php';
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
 
-    // 【1】ログインしていない状態（ゲスト）でもアクセスできるルート
+    // 【1】管理者としてログインしていない状態（ゲスト）でもアクセスできるルート
     Route::group(['middleware' => 'guest:admin'], function () {
         Route::get('login', [Admin\Auth\AuthenticatedSessionController::class, 'create'])->name('login');
         Route::post('login', [Admin\Auth\AuthenticatedSessionController::class, 'store']);
@@ -40,7 +49,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::resource('restaurants', Admin\RestaurantController::class);
         Route::resource('categories', Admin\CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
 
-        // ★ここに「会社概要」と「利用規約」を引っ越し（二重の admin は削除）
         // 会社概要 (Company)
         Route::get('company', [CompanyController::class, 'index'])->name('company.index');
         Route::get('company/edit', [CompanyController::class, 'edit'])->name('company.edit');
