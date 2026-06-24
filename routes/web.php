@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\TermController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RestaurantController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,6 +16,8 @@ use App\Http\Controllers\HomeController;
 
 // 🟢 【修正】guest:admin のグループを完全に削除し、誰でもアクセスできるように外に出しました
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::resource('restaurants', RestaurantController::class)->only('index', 'show')->middleware('guest:admin');
 
 // 【修正】一般ユーザーがログイン（auth）かつメール認証済み（verified）の時にアクセスできるルート
 Route::group(['middleware' => ['auth', 'verified']], function () {
