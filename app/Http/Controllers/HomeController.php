@@ -16,7 +16,7 @@ class HomeController extends Controller
         }
 
         // 2. ログインしていない人、または一般会員には、お店のデータを取得して会員側トップページを表示する
-        $highly_rated_restaurants = Restaurant::take(6)->get();
+        $highly_rated_restaurants = Restaurant::withAvg('reviews', 'score')->orderBy('reviews_avg_score', 'desc')->take(6)->get();
         $categories = Category::all();
         $new_restaurants = Restaurant::orderBy('created_at', 'desc')->take(6)->get();
 

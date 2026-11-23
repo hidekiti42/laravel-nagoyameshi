@@ -14,7 +14,7 @@ class PasswordConfirmationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->withoutExceptionHandling()->get('/confirm-password');
+        $response = $this->actingAs($user)->get('/confirm-password');
 
         $response->assertStatus(200);
     }

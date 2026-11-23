@@ -18,6 +18,7 @@ class RestaurantController extends Controller
         $sorts = [
             '掲載日が新しい順' => 'created_at desc',
             '価格が安い順' => 'lowest_price asc',
+            '評価が高い順' => 'rating desc'
         ];
 
         $sort_query = [];
@@ -38,7 +39,7 @@ class RestaurantController extends Controller
             ->paginate(15);
         } elseif ( $category_id) {
             $restaurants = Restaurant::whereHas('categories', function ($query) use ($category_id) {
-                $query->where('categories_id', $category_id);
+                $query->where('category_id', $category_id);
             })->sortable($sort_query)->orderBy('created_at', 'desc')->paginate(15);
         } elseif ($price) {
             $restaurants = Restaurant::where('lowest_price', '<=', $price)->sortable($sort_query)->orderBy('created_at', 'desc')->paginate(15);
@@ -51,6 +52,10 @@ class RestaurantController extends Controller
         $total = $restaurants->total();
 
         return view('restaurants.index', compact('keyword', 'category_id', 'price', 'sorts', 'sorted', 'restaurants', 'categories', 'total'));
+    }
+
+    public function show(Restaurant $restaurant) {
+        return view('restaurants.show', compact('restaurant'));
     }
 }
 

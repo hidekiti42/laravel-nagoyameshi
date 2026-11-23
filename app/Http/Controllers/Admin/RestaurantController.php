@@ -121,7 +121,7 @@ class RestaurantController extends Controller
         $restaurant->seating_capacity = $request->input('seating_capacity');
         $restaurant->save();
 
-        $category_ids = array_filter($request->input('category_ids'));
+        $category_ids = array_filter($request->input('category_ids', []));
         $restaurant->categories()->sync($category_ids);
 
         $regular_holiday_ids = array_filter($request->input('regular_holiday_ids', []));

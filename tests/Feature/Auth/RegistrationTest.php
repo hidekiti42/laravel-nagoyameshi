@@ -21,16 +21,16 @@ class RegistrationTest extends TestCase
     {
         $response = $this->post('/register', [
             'name' => 'Test User',
-            'kana' => 'テスト ユーザー',
+            'kana' => 'テストユーザー',
             'email' => 'test@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
-            'postal_code' => '0000000',
-            'address' => 'テスト',
-            'phone_number' => '00000000000',
+            'postal_code' => '5770056',
+            'address' => '大阪府東大阪市長堂',
+            'phone_number' => '0612345678',
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect('/verify-email');
+        $response->assertRedirect(RouteServiceProvider::HOME);
     }
 }

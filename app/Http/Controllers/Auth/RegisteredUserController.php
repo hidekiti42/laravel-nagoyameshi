@@ -32,14 +32,12 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'kana' => ['required', 'string', 'regex:/\A[ァ-ヴー\s]+\z/u', 'max:255'],
+            'kana' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'postal_code' => ['required', 'digits:7'],
+            'postal_code' => ['required', 'string', 'max:255'],
             'address' => ['required', 'string', 'max:255'],
-            'phone_number' => ['required', 'digits_between:10, 11'],
-            'birthday' => ['nullable', 'digits:8'],
-            'occupation' => ['nullable', 'string', 'max:255'],
+            'phone_number' => ['required', 'string', 'max:255'],
         ]);
 
         $user = User::create([
@@ -50,14 +48,12 @@ class RegisteredUserController extends Controller
             'postal_code' => $request->postal_code,
             'address' => $request->address,
             'phone_number' => $request->phone_number,
-            'birthday' => $request->birthday,
-            'occupation' => $request->occupation,
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect('/verify-email');
+        return redirect(RouteServiceProvider::HOME);
     }
 }
